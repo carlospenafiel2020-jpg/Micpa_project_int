@@ -1,0 +1,1824 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MICPA — For Him | Eau de Parfum Editorial de Autor</title>
+  <meta name="description" content="MICPA For Him Eau de Parfum. Perfumería botánica de autor con notas de canela, dátiles y vainilla, tapón de madera noble y estuche ecológico plantable." />
+
+  <!-- Tipografías Editoriales: Playfair Display (600) y Montserrat (300, 400, 500) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Three.js para el Visor 3D Interactivo de Materiales -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#F7F5F0',
+            ivoryWarm: '#EFECE4',
+            ivoryLight: '#FAF8F5',
+            charcoal: '#1E1E1E',
+            gold: '#C5A059',
+            goldMuted: 'rgba(197, 160, 89, 0.35)',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Montserrat"', 'sans-serif'],
+          },
+          letterSpacing: {
+            editorial: '0.18em',
+            wideEditorial: '0.24em',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-ivory: #F7F5F0;
+      --bg-surface: #EFECE4;
+      --text-charcoal: #1E1E1E;
+      --accent-gold: #C5A059;
+      --border-gold: rgba(197, 160, 89, 0.35);
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 12% 8%, rgba(197, 160, 89, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 88% 35%, rgba(226, 216, 196, 0.92) 0%, transparent 50%),
+        linear-gradient(180deg, #FAF8F5 0%, #F7F5F0 52%, #EFECE4 100%);
+      color: var(--text-charcoal);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 400;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      position: relative;
+    }
+
+    /* Capa ambiental de degradados orgánicos aleatorios */
+    .ambient-gradient-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .ambient-orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(78px);
+      opacity: 0.65;
+      transition: transform 9s cubic-bezier(0.22, 1, 0.36, 1), opacity 6s ease-in-out;
+      will-change: transform, opacity;
+    }
+
+    .stone-surface {
+      background-color: #F3F0E8;
+      background-image:
+        radial-gradient(circle at 20% 25%, rgba(255, 255, 255, 0.85) 0%, transparent 55%),
+        radial-gradient(circle at 82% 75%, rgba(197, 160, 89, 0.16) 0%, transparent 55%),
+        linear-gradient(135deg, #FAF8F5 0%, #EAE4D7 100%);
+    }
+
+    .editorial-card-gradient {
+      background: linear-gradient(145deg, rgba(250, 248, 245, 0.96) 0%, rgba(239, 236, 228, 0.78) 100%);
+      box-shadow: 0 18px 45px -24px rgba(30, 30, 30, 0.14);
+    }
+
+    /* Micro-interacción editorial al pasar el puntero: elevación y resplandor dorado */
+    .hover-card-lift {
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                  background 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .hover-card-lift:hover {
+      transform: translateY(-6px);
+      border-color: #C5A059 !important;
+      box-shadow: 0 26px 56px -18px rgba(197, 160, 89, 0.34),
+                  0 0 28px -4px rgba(197, 160, 89, 0.22);
+    }
+
+    .editorial-transition {
+      transition: all 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .btn-editorial {
+      border: 1px solid var(--accent-gold);
+      background: linear-gradient(135deg, rgba(250, 248, 245, 0.85) 0%, rgba(197, 160, 89, 0.12) 100%);
+      color: var(--text-charcoal);
+      border-radius: 9999px;
+      transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .btn-editorial:hover {
+      background: linear-gradient(135deg, #1E1E1E 0%, #2F2B24 100%);
+      border-color: var(--text-charcoal);
+      color: var(--bg-ivory);
+      transform: translateY(-1px);
+    }
+
+    .btn-editorial-filled {
+      border: 1px solid var(--text-charcoal);
+      background: linear-gradient(135deg, #1E1E1E 0%, #322C22 100%);
+      color: var(--bg-ivory);
+      border-radius: 9999px;
+      box-shadow: 0 12px 28px -12px rgba(30, 30, 30, 0.45);
+      transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .btn-editorial-filled:hover {
+      background: linear-gradient(135deg, #C5A059 0%, #D9BA7A 100%);
+      border-color: var(--accent-gold);
+      color: var(--text-charcoal);
+      transform: translateY(-1px);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes floatSlow {
+      0%, 100% {
+        transform: translateY(-9px);
+      }
+      50% {
+        transform: translateY(9px);
+      }
+    }
+
+    .hero-logo-float {
+      animation: floatSlow 6.5s ease-in-out infinite;
+      will-change: transform;
+    }
+
+    .card-float-1 {
+      animation: floatSlow 6.2s ease-in-out infinite;
+      will-change: transform;
+    }
+
+    .card-float-2 {
+      animation: floatSlow 7.1s ease-in-out 1.4s infinite;
+      will-change: transform;
+    }
+
+    .card-float-3 {
+      animation: floatSlow 6.6s ease-in-out 2.8s infinite;
+      will-change: transform;
+    }
+
+    ::selection {
+      background-color: #C5A059;
+      color: #F7F5F0;
+    }
+  </style>
+</head>
+<body class="bg-ivory text-charcoal selection:bg-gold selection:text-ivory">
+
+  <!-- Capa ambiental de degradados aleatorios en Dorado Arena y Marfil Cálido -->
+  <div id="ambient-gradient-layer" class="ambient-gradient-canvas" aria-hidden="true"></div>
+
+  <!-- =====================================================================
+       1. BARRA DE NAVEGACIÓN MINIMALISTA (Línea inferior dorada 1px)
+       ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-ivory/90 backdrop-blur-md border-b border-goldMuted">
+    <div class="max-w-6xl mx-auto px-6 sm:px-10 h-20 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3 group">
+        <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-tr from-gold to-[#E5C98B] inline-block editorial-transition group-hover:scale-125"></span>
+        <span class="font-serif text-xl sm:text-2xl font-semibold tracking-wider text-charcoal">MICPA</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-10 text-[11px] uppercase tracking-editorial text-charcoal/80">
+        <a href="#film" class="hover:text-gold editorial-transition">Presentación</a>
+        <a href="#esencia" class="hover:text-gold editorial-transition">Materiales 3D</a>
+        <a href="#notas" class="hover:text-gold editorial-transition">Notas Olfativas</a>
+        <a href="#artesania" class="hover:text-gold editorial-transition">Artesanía</a>
+        <a href="#conocenos" class="hover:text-gold editorial-transition">Conócenos</a>
+      </nav>
+
+      <div class="flex items-center gap-4">
+        <a href="#ediciones" class="btn-editorial px-5 py-2.5 text-[11px] uppercase tracking-editorial font-medium">
+          Solicitar
+        </a>
+
+        <button id="mobile-menu-btn" aria-label="Abrir menú" class="md:hidden p-2.5 rounded-full border border-goldMuted text-charcoal">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden bg-ivory/95 backdrop-blur-md border-b border-goldMuted rounded-b-2xl px-6 py-6 space-y-4">
+      <a href="#film" class="block text-xs uppercase tracking-editorial py-1 text-charcoal/85">Presentación</a>
+      <a href="#esencia" class="block text-xs uppercase tracking-editorial py-1 text-charcoal/85">Materiales 3D</a>
+      <a href="#notas" class="block text-xs uppercase tracking-editorial py-1 text-charcoal/85">Notas Olfativas</a>
+      <a href="#artesania" class="block text-xs uppercase tracking-editorial py-1 text-charcoal/85">Artesanía</a>
+      <a href="#conocenos" class="block text-xs uppercase tracking-editorial py-1 text-charcoal/85">Conócenos</a>
+      <a href="#ediciones" class="block text-xs uppercase tracking-editorial py-1 text-gold font-medium">Solicitar Edición Única</a>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       2. HERO SECTION + INTRODUCCIÓN VIDEO EDIT (16:9 Cinematográfico)
+       ===================================================================== -->
+  <section id="film" class="relative z-10 pt-14 pb-24 sm:pt-20 sm:pb-32 px-6 sm:px-10 border-b border-goldMuted bg-gradient-to-b from-ivoryLight/90 via-ivory/75 to-ivoryWarm/55 overflow-hidden">
+    <!-- Logo MICPA flotante de fondo con halo dorado -->
+    <div class="pointer-events-none select-none absolute inset-x-0 top-4 sm:top-6 flex justify-center z-0" aria-hidden="true">
+      <div class="hero-logo-float relative flex items-center justify-center">
+        <div class="absolute w-64 h-64 sm:w-80 sm:h-80 rounded-full bg-[radial-gradient(circle,rgba(197,160,89,0.22)_0%,rgba(232,213,173,0.09)_48%,transparent_72%)] blur-xl"></div>
+        <svg viewBox="0 0 220 220" class="relative w-52 h-52 sm:w-64 sm:h-64 text-gold/25 drop-shadow-[0_0_24px_rgba(197,160,89,0.25)]" fill="none">
+          <circle cx="110" cy="110" r="96" stroke="currentColor" stroke-width="0.9" stroke-dasharray="3 4" />
+          <circle cx="110" cy="110" r="82" stroke="currentColor" stroke-width="0.7" />
+          <!-- Isotipo botánico MICPA -->
+          <path d="M110 56 C101 70, 101 80, 110 87 C119 80, 119 70, 110 56 Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M84 96 C84 74, 98 71, 110 92 C122 71, 136 74, 136 96" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M84 96 Q110 107 136 96" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          <text x="110" y="132" text-anchor="middle" fill="currentColor" font-family="Playfair Display, Georgia, serif" font-size="22" font-weight="600" letter-spacing="4">MICPA</text>
+          <line x1="82" y1="142" x2="138" y2="142" stroke="currentColor" stroke-width="1" />
+          <text x="110" y="156" text-anchor="middle" fill="currentColor" font-family="Montserrat, sans-serif" font-size="7.5" letter-spacing="3.5">FOR HIM</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="relative z-10 max-w-5xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto space-y-5 mb-12 reveal">
+        <p class="inline-block px-4 py-1.5 rounded-full border border-gold/40 bg-gradient-to-r from-ivoryLight via-gold/10 to-ivoryLight text-[10px] sm:text-[11px] uppercase tracking-wideEditorial text-gold font-medium">
+          Eau de Parfum · Edición Inaugural de Autor
+        </p>
+        <h1 class="font-serif text-4xl sm:text-6xl font-semibold leading-[1.12] tracking-tight text-charcoal">
+          MICPA <span class="italic font-normal bg-gradient-to-r from-charcoal via-[#785B2A] to-gold bg-clip-text text-transparent">For Him</span>
+        </h1>
+        <p class="text-sm sm:text-base font-light text-charcoal/75 leading-relaxed max-w-xl mx-auto">
+          Calidez especiada de canela de Ceilán, dátiles Medjool y vainilla Bourbon sobre piedra marfil. Cristal facetado, tapón de madera noble y estuche ecológico plantable.
+        </p>
+        <div class="pt-2 flex flex-wrap items-center justify-center gap-4">
+          <a href="#ediciones" class="btn-editorial-filled px-8 py-4 text-[11px] uppercase tracking-editorial font-medium">
+            Adquirir Edición Única
+          </a>
+          <a href="#esencia" class="btn-editorial px-8 py-4 text-[11px] uppercase tracking-editorial font-medium">
+            Inspeccionar en 3D
+          </a>
+        </div>
+      </div>
+
+      <!-- Marco Cinematográfico 16:9 (Reproduce tu video MP4 o el Editorial Motion Reel) -->
+      <div class="reveal">
+        <div class="relative w-full aspect-video rounded-3xl border border-gold/70 bg-ivoryWarm overflow-hidden shadow-[0_24px_60px_-20px_rgba(30,30,30,0.2)]">
+          <video id="hero-video-mp4" class="hidden w-full h-full object-cover" muted loop playsinline preload="auto">
+            <source src="images/intro-edit.mp4" type="video/mp4" />
+          </video>
+
+          <canvas id="editorial-film-canvas" class="w-full h-full block"></canvas>
+
+          <!-- HUD Minimalista Superior -->
+          <div class="absolute top-4 left-4 right-4 sm:top-6 sm:left-6 sm:right-6 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+            <div class="inline-flex items-center gap-2.5 rounded-full bg-ivory/90 backdrop-blur-md border border-goldMuted px-4 py-1.5">
+              <span id="film-live-dot" class="w-1.5 h-1.5 rounded-full bg-gold animate-pulse"></span>
+              <span id="film-scene-counter" data-active-scene="0" class="text-[9px] sm:text-[10px] uppercase tracking-editorial text-charcoal">
+                01 / 05 — PIEDRA MARFIL & INGREDIENTES
+              </span>
+            </div>
+
+            <div class="flex items-center gap-2 pointer-events-auto">
+              <button onclick="toggleFilmPlayback()" class="rounded-full bg-ivory/90 backdrop-blur-md border border-goldMuted hover:border-charcoal px-4 py-1.5 text-[9px] sm:text-[10px] uppercase tracking-editorial text-charcoal flex items-center gap-2 editorial-transition cursor-pointer">
+                <span id="film-toggle-icon">❚❚</span>
+                <span id="film-toggle-label">Pausar</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Selector de Planos Inferior -->
+          <div class="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-1.5">
+              <button onclick="jumpToFilmScene(0)" data-scene="0" class="film-scene-btn rounded-full bg-charcoal text-ivory border border-goldMuted px-3 py-1 text-[9px] uppercase tracking-editorial editorial-transition cursor-pointer">I</button>
+              <button onclick="jumpToFilmScene(1)" data-scene="1" class="film-scene-btn rounded-full bg-ivory/90 text-charcoal border border-goldMuted px-3 py-1 text-[9px] uppercase tracking-editorial editorial-transition cursor-pointer">II</button>
+              <button onclick="jumpToFilmScene(2)" data-scene="2" class="film-scene-btn rounded-full bg-ivory/90 text-charcoal border border-goldMuted px-3 py-1 text-[9px] uppercase tracking-editorial editorial-transition cursor-pointer">III</button>
+              <button onclick="jumpToFilmScene(3)" data-scene="3" class="film-scene-btn rounded-full bg-ivory/90 text-charcoal border border-goldMuted px-3 py-1 text-[9px] uppercase tracking-editorial editorial-transition cursor-pointer">IV</button>
+              <button onclick="jumpToFilmScene(4)" data-scene="4" class="film-scene-btn rounded-full bg-ivory/90 text-charcoal border border-goldMuted px-3 py-1 text-[9px] uppercase tracking-editorial editorial-transition cursor-pointer">V</button>
+            </div>
+            <span class="hidden sm:inline-block rounded-full bg-ivory/90 backdrop-blur-md border border-goldMuted px-4 py-1 text-[9px] uppercase tracking-editorial text-charcoal/70">
+              MICPA For Him · 100 ml
+            </span>
+          </div>
+
+          <!-- Barra de Progreso Dorada 3px -->
+          <div class="absolute bottom-0 left-0 right-0 h-[3px] bg-gold/20">
+            <div id="film-progress-bar" class="h-full bg-gradient-to-r from-gold via-[#E3C685] to-gold transition-all duration-75" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       3. SECCIÓN 01 / LA ESENCIA (Asimetría 5/7 + Visor 3D de Materiales)
+       ===================================================================== -->
+  <section id="esencia" class="relative z-10 py-24 sm:py-32 px-6 sm:px-10 border-b border-goldMuted bg-gradient-to-tr from-ivory/80 via-transparent to-gold/[0.06]">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+      <!-- Narrativa -->
+      <div class="lg:col-span-5 space-y-6 reveal">
+        <div class="flex items-center gap-3">
+          <span class="font-serif italic text-lg text-gold">01</span>
+          <span class="w-8 h-[1px] bg-gold"></span>
+          <span class="text-[11px] uppercase tracking-editorial text-charcoal/70">La Esencia</span>
+        </div>
+
+        <h2 class="font-serif text-3xl sm:text-4xl font-semibold leading-tight text-charcoal">
+          Arquitectura aromática en equilibrio natural.
+        </h2>
+
+        <p class="text-sm sm:text-[15px] font-light text-charcoal/80 leading-relaxed">
+          Concebida bajo una filosofía de lujo silencioso, <strong class="font-medium text-charcoal">MICPA For Him</strong> combina materias primas botánicas maceradas lentamente para revelar una estela cálida, resinosa y profundamente serena.
+        </p>
+
+        <div class="pt-4 border-t border-goldMuted grid grid-cols-2 gap-6">
+          <div>
+            <span class="block font-serif text-2xl text-charcoal">22%</span>
+            <span class="text-[10px] uppercase tracking-editorial text-charcoal/60">Concentración Extrait</span>
+          </div>
+          <div>
+            <span class="block font-serif text-2xl text-charcoal">60 Días</span>
+            <span class="text-[10px] uppercase tracking-editorial text-charcoal/60">Maceración en Reposo</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Visor 3D Interactivo de Partes y Materiales (Three.js) -->
+      <div class="lg:col-span-7 reveal">
+        <div class="rounded-3xl border border-goldMuted editorial-card-gradient hover-card-lift p-5 sm:p-8">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <div class="flex flex-wrap gap-2">
+              <button id="btn-3d-assembled" onclick="setBottle3DMode('assembled')" class="mode-3d-btn rounded-full bg-charcoal text-ivory border border-goldMuted px-4 py-2 text-[10px] uppercase tracking-editorial font-medium editorial-transition cursor-pointer">
+                01 · Ensamblado
+              </button>
+              <button id="btn-3d-exploded" onclick="setBottle3DMode('exploded')" class="mode-3d-btn rounded-full bg-transparent text-charcoal border border-goldMuted px-4 py-2 text-[10px] uppercase tracking-editorial editorial-transition cursor-pointer">
+                02 · Despiece Materiales
+              </button>
+            </div>
+            <span class="text-[9px] uppercase tracking-editorial text-charcoal/55">
+              Arrastra para rotar 360°
+            </span>
+          </div>
+
+          <div id="bottle-3d-container" class="relative w-full h-[340px] sm:h-[400px] rounded-2xl stone-surface border border-gold/40 overflow-hidden cursor-grab active:cursor-grabbing">
+            <div class="absolute top-3 left-3 rounded-full bg-ivory/90 backdrop-blur-md border border-goldMuted px-3.5 py-1.5 pointer-events-none">
+              <span id="material-3d-badge" class="text-[9px] uppercase tracking-editorial text-charcoal">
+                VISTA COMPLETA · CRISTAL, MADERA NOBLE & ORO ARENA
+              </span>
+            </div>
+          </div>
+
+          <div class="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <button onclick="focusBottleMaterial('wood')" class="mat-focus-btn rounded-xl border border-goldMuted hover:border-gold bg-ivory/90 hover:bg-ivoryLight px-3.5 py-2.5 text-left editorial-transition cursor-pointer">
+              <span class="block text-[9px] uppercase tracking-editorial text-gold">01 · Tapón</span>
+              <span class="block text-[11px] font-medium text-charcoal">Madera Nogal</span>
+            </button>
+            <button onclick="focusBottleMaterial('gold')" class="mat-focus-btn rounded-xl border border-goldMuted hover:border-gold bg-ivory/90 hover:bg-ivoryLight px-3.5 py-2.5 text-left editorial-transition cursor-pointer">
+              <span class="block text-[9px] uppercase tracking-editorial text-gold">02 · Cuello</span>
+              <span class="block text-[11px] font-medium text-charcoal">Oro Arena</span>
+            </button>
+            <button onclick="focusBottleMaterial('glass')" class="mat-focus-btn rounded-xl border border-goldMuted hover:border-gold bg-ivory/90 hover:bg-ivoryLight px-3.5 py-2.5 text-left editorial-transition cursor-pointer">
+              <span class="block text-[9px] uppercase tracking-editorial text-gold">03 · Cuerpo</span>
+              <span class="block text-[11px] font-medium text-charcoal">Cristal & Esencia</span>
+            </button>
+            <button onclick="focusBottleMaterial('label')" class="mat-focus-btn rounded-xl border border-goldMuted hover:border-gold bg-ivory/90 hover:bg-ivoryLight px-3.5 py-2.5 text-left editorial-transition cursor-pointer">
+              <span class="block text-[9px] uppercase tracking-editorial text-gold">04 · Sello</span>
+              <span class="block text-[11px] font-medium text-charcoal">Carbón & Oro</span>
+            </button>
+          </div>
+
+          <p id="material-3d-desc" class="mt-4 text-xs font-light text-charcoal/75 text-center leading-relaxed">
+            Modelado interactivo de MICPA For Him: selecciona "Despiece Materiales" o cada componente para inspeccionar su acabado físico.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       4. SECCIÓN 02 / PIRÁMIDE OLFATIVA INTERACTIVA
+       ===================================================================== -->
+  <section id="notas" class="relative z-10 py-24 sm:py-32 px-6 sm:px-10 border-b border-goldMuted bg-gradient-to-bl from-gold/[0.07] via-ivoryWarm/45 to-ivoryLight/80">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center max-w-xl mx-auto space-y-4 mb-16 reveal">
+        <div class="inline-flex items-center gap-3">
+          <span class="font-serif italic text-lg text-gold">02</span>
+          <span class="w-8 h-[1px] bg-gold"></span>
+          <span class="text-[11px] uppercase tracking-editorial text-charcoal/70">Aroma en la Piel</span>
+        </div>
+        <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-charcoal">
+          Cómo evoluciona su aroma
+        </h2>
+        <p class="text-sm font-light text-charcoal/75">
+          Toca cada momento para descubrir a qué huele el perfume desde que te lo aplicas hasta el final del día.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 rounded-3xl overflow-hidden border border-goldMuted editorial-card-gradient reveal">
+        <button id="note-card-salida" onclick="selectNoteStage('salida')" class="note-card hover-card-lift bg-ivoryLight text-left p-8 border-b md:border-b-0 md:border-r border-goldMuted cursor-pointer">
+          <span class="text-[10px] uppercase tracking-wideEditorial text-gold">Al aplicarlo · Primeros minutos</span>
+          <h3 class="font-serif text-2xl font-semibold text-charcoal mt-2">Canela Cálida</h3>
+          <p class="text-xs font-light text-charcoal/70 mt-3 leading-relaxed">
+            Un primer impacto acogedor de canela dulce con un toque fresco y limpio que despierta los sentidos.
+          </p>
+        </button>
+
+        <button id="note-card-corazon" onclick="selectNoteStage('corazon')" class="note-card hover-card-lift bg-transparent text-left p-8 border-b md:border-b-0 md:border-r border-goldMuted cursor-pointer">
+          <span class="text-[10px] uppercase tracking-wideEditorial text-gold">A la hora · El cuerpo del aroma</span>
+          <h3 class="font-serif text-2xl font-semibold text-charcoal mt-2">Dátiles Dulces</h3>
+          <p class="text-xs font-light text-charcoal/70 mt-3 leading-relaxed">
+            La dulzura suave y natural del dátil maduro combinada con un toque cremoso de almendra tostada.
+          </p>
+        </button>
+
+        <button id="note-card-fondo" onclick="selectNoteStage('fondo')" class="note-card hover-card-lift bg-transparent text-left p-8 cursor-pointer">
+          <span class="text-[10px] uppercase tracking-wideEditorial text-gold">Todo el día · Lo que perdura</span>
+          <h3 class="font-serif text-2xl font-semibold text-charcoal mt-2">Vainilla & Ámbar</h3>
+          <p class="text-xs font-light text-charcoal/70 mt-3 leading-relaxed">
+            Un aroma cálido, elegante y seductor que se queda en tu piel y en tu ropa durante horas sin empalagar.
+          </p>
+        </button>
+      </div>
+
+      <div class="mt-6 rounded-2xl border border-gold/70 bg-gradient-to-r from-ivoryLight via-ivory to-gold/10 hover-card-lift p-8 sm:p-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6 reveal">
+        <div class="space-y-2 max-w-2xl">
+          <span id="note-detail-tag" class="text-[10px] uppercase tracking-wideEditorial text-gold">
+            Primera impresión · Primeros 15 minutos
+          </span>
+          <h4 id="note-detail-title" class="font-serif text-xl sm:text-2xl font-semibold text-charcoal">
+            Canela natural con un toque cítrico fresco
+          </h4>
+          <p id="note-detail-desc" class="text-xs sm:text-sm font-light text-charcoal/80 leading-relaxed">
+            Es lo primero que sientes al rociarlo: una canela suave y especiada que transmite calidez al instante, equilibrada con un toque ligero que lo hace muy agradable y fácil de llevar.
+          </p>
+        </div>
+        <div class="sm:border-l sm:border-goldMuted sm:pl-8 shrink-0">
+          <span class="block text-[10px] uppercase tracking-editorial text-charcoal/50">Sensación</span>
+          <span id="note-detail-intensity" class="font-serif italic text-lg text-charcoal">Cálida · Acogedora</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       5. SECCIÓN 03 / ARTESANÍA & SOSTENIBILIDAD (Estuche Plantable)
+       ===================================================================== -->
+  <section id="artesania" class="relative z-10 py-24 sm:py-32 px-6 sm:px-10 border-b border-goldMuted bg-gradient-to-br from-ivoryLight/70 via-transparent to-gold/[0.08]">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16 reveal">
+        <div class="space-y-4">
+          <div class="flex items-center gap-3">
+            <span class="font-serif italic text-lg text-gold">03</span>
+            <span class="w-8 h-[1px] bg-gold"></span>
+            <span class="text-[11px] uppercase tracking-editorial text-charcoal/70">Detalles & Materiales</span>
+          </div>
+          <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-charcoal">
+            Hecho para durar y volver a la tierra
+          </h2>
+        </div>
+        <p class="text-xs sm:text-sm font-light text-charcoal/75 max-w-md leading-relaxed">
+          Cuidamos cada parte del producto para que se sienta especial en tus manos y no genere basura plástica.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 reveal">
+        <!-- Tarjeta 1: Cristal Tallado & Madera Noble -->
+        <div class="card-float-1 rounded-3xl overflow-hidden border border-goldMuted editorial-card-gradient hover-card-lift flex flex-col justify-between">
+          <div class="relative aspect-[4/3] stone-surface border-b border-goldMuted overflow-hidden flex items-center justify-center">
+            <img
+              src="images/artesania-cristal.jpg"
+              alt="Cristal tallado y tapón octogonal de madera noble MICPA For Him"
+              class="w-full h-full object-cover"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <div class="hidden w-full h-full flex-col items-center justify-center p-6 text-center">
+              <svg viewBox="0 0 280 210" class="w-full h-full max-h-40" fill="none">
+                <rect x="20" y="18" width="240" height="174" rx="14" stroke="#C5A059" stroke-width="0.7" stroke-dasharray="2 2" />
+                <!-- Tapón octogonal de nogal -->
+                <polygon points="116,38 164,38 172,46 172,72 164,78 116,78 108,72 108,46" fill="#6B4228" stroke="#1E1E1E" stroke-width="1.1" />
+                <line x1="124" y1="38" x2="124" y2="78" stroke="#1E1E1E" stroke-width="0.7" stroke-opacity="0.5" />
+                <line x1="156" y1="38" x2="156" y2="78" stroke="#1E1E1E" stroke-width="0.7" stroke-opacity="0.5" />
+                <!-- Cuello dorado -->
+                <rect x="126" y="78" width="28" height="14" fill="#C5A059" stroke="#1E1E1E" stroke-width="1" />
+                <!-- Frasco facetado -->
+                <rect x="92" y="92" width="96" height="86" rx="6" fill="#FAF8F5" fill-opacity="0.7" stroke="#1E1E1E" stroke-width="1.2" />
+                <rect x="102" y="102" width="76" height="66" rx="4" fill="#C5A059" fill-opacity="0.22" stroke="#C5A059" stroke-width="0.8" />
+                <line x1="92" y1="92" x2="102" y2="102" stroke="#1E1E1E" stroke-width="0.7" />
+                <line x1="188" y1="92" x2="178" y2="102" stroke="#1E1E1E" stroke-width="0.7" />
+                <line x1="92" y1="178" x2="102" y2="168" stroke="#1E1E1E" stroke-width="0.7" />
+                <line x1="188" y1="178" x2="178" y2="168" stroke="#1E1E1E" stroke-width="0.7" />
+                <text x="140" y="199" text-anchor="middle" fill="#1E1E1E" fill-opacity="0.55" font-family="Montserrat, sans-serif" font-size="7" letter-spacing="2">VIDRIO GRUESO · TAPA DE MADERA</text>
+              </svg>
+            </div>
+            <span class="absolute top-3.5 left-3.5 rounded-full bg-ivory/90 backdrop-blur-xs border border-goldMuted px-3 py-1 text-[9px] uppercase tracking-editorial text-charcoal">
+              01 · El Frasco
+            </span>
+          </div>
+          <div class="p-8 space-y-3">
+            <span class="font-serif italic text-xl text-gold">I.</span>
+            <h3 class="font-serif text-xl font-semibold text-charcoal">Vidrio Firme & Tapa de Madera</h3>
+            <p class="text-xs sm:text-sm font-light text-charcoal/75 leading-relaxed">
+              Una botella de vidrio grueso y resistente con bordes tallados que reflejan la luz, coronada por una tapa de madera natural pulida a mano.
+            </p>
+          </div>
+        </div>
+
+        <!-- Tarjeta 2: Papel Texturizado con Semillas -->
+        <div class="card-float-2 rounded-3xl overflow-hidden border border-goldMuted editorial-card-gradient hover-card-lift flex flex-col justify-between">
+          <div class="relative aspect-[4/3] stone-surface border-b border-goldMuted overflow-hidden flex items-center justify-center">
+            <img
+              src="images/artesania-estuche.jpg"
+              alt="Estuche ecológico plantable y etiqueta de papel con semillas MICPA"
+              class="w-full h-full object-cover"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <div class="hidden w-full h-full flex-col items-center justify-center p-6 text-center">
+              <svg viewBox="0 0 280 210" class="w-full h-full max-h-40" fill="none">
+                <rect x="20" y="18" width="240" height="174" rx="14" stroke="#C5A059" stroke-width="0.7" stroke-dasharray="2 2" />
+                <!-- Caja ecológica abierta -->
+                <polygon points="88,78 140,62 192,78 192,162 140,178 88,162" fill="#E3DAC9" stroke="#1E1E1E" stroke-width="1.1" />
+                <line x1="140" y1="62" x2="140" y2="178" stroke="#1E1E1E" stroke-width="0.9" />
+                <polygon points="88,78 140,62 140,42 88,58" fill="#EAE2D3" stroke="#1E1E1E" stroke-width="1" />
+                <!-- Semillas incrustadas -->
+                <circle cx="112" cy="108" r="1.6" fill="#6B4228" />
+                <circle cx="126" cy="134" r="1.4" fill="#8C6D46" />
+                <circle cx="164" cy="98" r="1.7" fill="#6B4228" />
+                <circle cx="158" cy="142" r="1.5" fill="#8C6D46" />
+                <circle cx="176" cy="122" r="1.3" fill="#6B4228" />
+                <!-- Etiqueta colgante -->
+                <polygon points="196,86 218,86 224,96 224,136 190,136 190,96" fill="#F7F5F0" stroke="#C5A059" stroke-width="1" />
+                <circle cx="207" cy="95" r="2.2" stroke="#1E1E1E" stroke-width="0.9" />
+                <text x="140" y="199" text-anchor="middle" fill="#1E1E1E" fill-opacity="0.55" font-family="Montserrat, sans-serif" font-size="7" letter-spacing="2">CAJA PLANTABLE · SIN PLÁSTICO</text>
+              </svg>
+            </div>
+            <span class="absolute top-3.5 left-3.5 rounded-full bg-ivory/90 backdrop-blur-xs border border-goldMuted px-3 py-1 text-[9px] uppercase tracking-editorial text-charcoal">
+              02 · La Caja
+            </span>
+          </div>
+          <div class="p-8 space-y-3">
+            <span class="font-serif italic text-xl text-gold">II.</span>
+            <h3 class="font-serif text-xl font-semibold text-charcoal">Una Caja que se Planta</h3>
+            <p class="text-xs sm:text-sm font-light text-charcoal/75 leading-relaxed">
+              Tanto la caja como la etiqueta están hechas de papel artesanal con semillas reales adentro: si las pones en tierra y las riegas, nacen plantas.
+            </p>
+          </div>
+        </div>
+
+        <!-- Tarjeta 3: Sello Negro Carbón & Oro -->
+        <div class="card-float-3 rounded-3xl overflow-hidden border border-goldMuted editorial-card-gradient hover-card-lift flex flex-col justify-between">
+          <div class="relative aspect-[4/3] stone-surface border-b border-goldMuted overflow-hidden flex items-center justify-center">
+            <img
+              src="images/artesania-sello.jpg"
+              alt="Detalle macro sello frontal negro carbón y oro arena MICPA For Him"
+              class="w-full h-full object-cover"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <div class="hidden w-full h-full flex-col items-center justify-center p-6 text-center">
+              <svg viewBox="0 0 280 210" class="w-full h-full max-h-40" fill="none">
+                <rect x="20" y="18" width="240" height="174" rx="14" stroke="#C5A059" stroke-width="0.7" stroke-dasharray="2 2" />
+                <!-- Sello Negro Carbón -->
+                <rect x="78" y="34" width="124" height="136" rx="8" fill="#1E1E1E" />
+                <rect x="85" y="41" width="110" height="122" rx="5" stroke="#C5A059" stroke-width="1.3" />
+                <!-- Isotipo botánico MICPA -->
+                <path d="M140 53 C135 61, 135 67, 140 71 C145 67, 145 61, 140 53 Z" stroke="#C5A059" stroke-width="1.2" />
+                <path d="M126 76 C126 64, 134 62, 140 74 C146 62, 154 64, 154 76" stroke="#C5A059" stroke-width="1.2" />
+                <text x="140" y="102" text-anchor="middle" fill="#F7F5F0" font-family="Playfair Display, serif" font-size="18" font-weight="600" letter-spacing="2">MICPA</text>
+                <line x1="115" y1="111" x2="165" y2="111" stroke="#C5A059" stroke-width="0.9" />
+                <text x="140" y="129" text-anchor="middle" fill="#C5A059" font-family="Montserrat, sans-serif" font-size="10" font-weight="500" letter-spacing="2.5">FOR HIM</text>
+                <text x="140" y="146" text-anchor="middle" fill="#F7F5F0" fill-opacity="0.75" font-family="Montserrat, sans-serif" font-size="6.5" letter-spacing="2">EAU DE PARFUM</text>
+                <text x="140" y="199" text-anchor="middle" fill="#1E1E1E" fill-opacity="0.55" font-family="Montserrat, sans-serif" font-size="7" letter-spacing="2">ETIQUETA NEGRA Y DORADA</text>
+              </svg>
+            </div>
+            <span class="absolute top-3.5 left-3.5 rounded-full bg-ivory/90 backdrop-blur-xs border border-goldMuted px-3 py-1 text-[9px] uppercase tracking-editorial text-charcoal">
+              03 · El Acabado
+            </span>
+          </div>
+          <div class="p-8 space-y-3">
+            <span class="font-serif italic text-xl text-gold">III.</span>
+            <h3 class="font-serif text-xl font-semibold text-charcoal">Etiqueta Negra con Detalles Dorados</h3>
+            <p class="text-xs sm:text-sm font-light text-charcoal/75 leading-relaxed">
+              Al frente lleva nuestra placa negra mate con letras y bordes en dorado suave, dándole un aspecto limpio, moderno y elegante.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       6. SECCIÓN 04 / EDICIÓN ÚNICA Y ADQUISICIÓN (Lanzamiento Inaugural)
+       ===================================================================== -->
+  <section id="ediciones" class="relative z-10 py-24 sm:py-32 px-6 sm:px-10 border-b border-goldMuted bg-gradient-to-t from-ivoryWarm/65 via-transparent to-gold/[0.05]">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center max-w-xl mx-auto space-y-4 mb-16 reveal">
+        <div class="inline-flex items-center gap-3">
+          <span class="font-serif italic text-lg text-gold">04</span>
+          <span class="w-8 h-[1px] bg-gold"></span>
+          <span class="text-[11px] uppercase tracking-editorial text-charcoal/70">Edición Única</span>
+        </div>
+        <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-charcoal">
+          Lanzamiento Inaugural
+        </h2>
+        <p class="text-sm font-light text-charcoal/75">
+          Nuestra primera creación de autor, producida en lotes numerados. Solicita atención personalizada, disponibilidad de lote o envío directo.
+        </p>
+      </div>
+
+      <div class="rounded-3xl border border-gold/75 bg-gradient-to-br from-ivoryLight via-ivory to-[#ECE5D5] hover-card-lift p-8 sm:p-14 shadow-[0_24px_60px_-24px_rgba(197,160,89,0.28)] reveal">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div class="lg:col-span-7 space-y-6">
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="rounded-full text-[10px] uppercase tracking-wideEditorial px-3.5 py-1 bg-gold/15 text-charcoal border border-gold/40">
+                Edición Única · Lote 01
+              </span>
+              <span class="text-xs uppercase tracking-editorial text-charcoal/60">100 ml / 3.4 fl. oz.</span>
+            </div>
+
+            <h3 class="font-serif text-3xl sm:text-4xl font-semibold text-charcoal leading-tight">
+              MICPA <span class="italic font-normal">For Him</span>
+            </h3>
+
+            <p class="text-sm sm:text-[15px] font-light text-charcoal/80 leading-relaxed">
+              Perfil cálido, especiado y envolvente. Canela de Ceilán, dátiles Medjool, praliné artesanal y vainilla Bourbon reposados sobre un fondo sereno de ámbar cálido.
+            </p>
+
+            <ul class="pt-4 border-t border-gold/30 space-y-3 text-xs font-light text-charcoal/80">
+              <li class="flex items-center gap-3">
+                <span class="w-1.5 h-1.5 bg-gold shrink-0"></span>
+                <span>Concentración Eau de Parfum (22%) de larga persistencia</span>
+              </li>
+              <li class="flex items-center gap-3">
+                <span class="w-1.5 h-1.5 bg-gold shrink-0"></span>
+                <span>Frasco de cristal tallado con tapón octogonal de madera noble</span>
+              </li>
+              <li class="flex items-center gap-3">
+                <span class="w-1.5 h-1.5 bg-gold shrink-0"></span>
+                <span>Incluye estuche ecológico plantable y etiqueta con semillas</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="lg:col-span-5 lg:border-l lg:border-gold/30 lg:pl-10 flex flex-col justify-between space-y-6">
+            <div class="space-y-2">
+              <span class="block text-[10px] uppercase tracking-wideEditorial text-gold">Presentación</span>
+              <p class="font-serif text-2xl font-semibold text-charcoal">Eau de Parfum · 100 ml</p>
+              <p class="text-xs font-light text-charcoal/65 leading-relaxed">
+                Cada unidad se prepara bajo pedido con tarjeta de notas olfativas numerada a mano.
+              </p>
+            </div>
+
+            <div class="pt-2 space-y-3">
+              <button onclick="openOrderModal('MICPA For Him — Eau de Parfum 100 ml (Edición Única)')" class="btn-editorial-filled w-full py-4 px-6 text-[11px] uppercase tracking-editorial font-medium cursor-pointer">
+                Solicitar MICPA For Him
+              </button>
+              <p class="text-[10px] uppercase tracking-editorial text-center text-charcoal/50">
+                Atención directa vía WhatsApp
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       7. SECCIÓN 05 / CONÓCENOS (Equipo de Desarrollo & Proyecto Escolar)
+       ===================================================================== -->
+  <section id="conocenos" class="relative z-10 py-24 sm:py-32 px-6 sm:px-10 bg-gradient-to-br from-ivoryWarm/60 via-ivory/80 to-gold/[0.09]">
+    <div class="max-w-6xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start mb-16 reveal">
+        <div class="lg:col-span-6 space-y-5">
+          <div class="flex items-center gap-3">
+            <span class="font-serif italic text-lg text-gold">05</span>
+            <span class="w-8 h-[1px] bg-gold"></span>
+            <span class="text-[11px] uppercase tracking-editorial text-charcoal/70">Conócenos · Proyecto Interdisciplinario</span>
+          </div>
+          <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-charcoal leading-tight">
+            Nuestro Grupo de Desarrollo
+          </h2>
+
+          <!-- Sello Institucional LA MODERNA -->
+          <div class="pt-3 inline-flex items-center gap-4 rounded-2xl border border-goldMuted editorial-card-gradient hover-card-lift px-5 py-3.5">
+            <img
+              src="images/logo-la-moderna.png"
+              alt="Logo Institucional La Moderna"
+              class="h-8 sm:h-9 w-auto object-contain"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <div class="hidden items-center gap-3">
+              <!-- Isotipo geométrico fiel de LA MODERNA -->
+              <svg viewBox="0 0 120 120" class="w-9 h-9 shrink-0" fill="none" aria-label="Isotipo La Moderna">
+                <!-- Triángulos superiores -->
+                <polygon points="60,8 34,34 60,60" fill="#DE4C8A" />
+                <polygon points="60,8 86,34 60,60" fill="#E6739F" />
+                <!-- Lateral izquierdo -->
+                <polygon points="34,34 8,60 34,60" fill="#F2B705" />
+                <polygon points="8,60 34,86 34,60" fill="#F27405" />
+                <!-- Núcleo central -->
+                <polygon points="34,34 60,60 34,60" fill="#590E2A" />
+                <polygon points="86,34 60,60 86,60" fill="#A61C41" />
+                <polygon points="34,60 60,60 60,86 34,86" fill="#7D1538" />
+                <polygon points="60,60 86,60 86,86 60,86" fill="#B52B53" />
+                <!-- Lateral derecho -->
+                <polygon points="86,34 112,60 86,60" fill="#E8998D" />
+                <polygon points="86,60 112,60 86,86" fill="#B87A7C" />
+                <!-- Base inferior -->
+                <polygon points="34,86 60,86 60,112" fill="#F25C19" />
+                <polygon points="60,86 86,86 60,112" fill="#E61C38" />
+              </svg>
+              <span class="font-sans font-bold tracking-[0.14em] text-base sm:text-lg text-[#7D1538]">
+                LΛ MODERNΛ
+              </span>
+            </div>
+            <span class="border-l border-goldMuted pl-4 text-[9px] uppercase tracking-editorial text-charcoal/65 leading-snug">
+              Institución Educativa<br />Proyecto Interdisciplinario
+            </span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 border-l border-gold pl-6 space-y-3">
+          <span class="block text-[10px] uppercase tracking-wideEditorial text-gold font-medium">
+            Tema del Proyecto Interdisciplinario
+          </span>
+          <p class="font-serif text-xl sm:text-2xl text-charcoal leading-snug">
+            «Diseño Visual para una Tienda Electrónica Sostenible: Identidad de Marca y Producto Micpa»
+          </p>
+          <p class="text-xs sm:text-sm font-light text-charcoal/75 leading-relaxed">
+            Iniciativa interdisciplinaria enfocada en integrar diseño editorial minimalista, modelado de producto, empaques ecológicos plantables y desarrollo web moderno.
+          </p>
+        </div>
+      </div>
+
+      <!-- Cuadrícula Editorial de los 4 Integrantes -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 reveal">
+        <div class="rounded-3xl border border-goldMuted editorial-card-gradient hover-card-lift p-8 space-y-4 flex flex-col justify-between">
+          <div class="space-y-2">
+            <span class="font-serif italic text-lg text-gold">01</span>
+            <h3 class="font-serif text-xl font-semibold text-charcoal">Carlos Peñafiel</h3>
+          </div>
+          <div class="pt-4 border-t border-gold/30">
+            <span class="text-[10px] uppercase tracking-editorial text-charcoal/65">Integrante · Equipo Micpa</span>
+          </div>
+        </div>
+
+        <div class="rounded-3xl border border-goldMuted editorial-card-gradient hover-card-lift p-8 space-y-4 flex flex-col justify-between">
+          <div class="space-y-2">
+            <span class="font-serif italic text-lg text-gold">02</span>
+            <h3 class="font-serif text-xl font-semibold text-charcoal">Miguel Franco</h3>
+          </div>
+          <div class="pt-4 border-t border-gold/30">
+            <span class="text-[10px] uppercase tracking-editorial text-charcoal/65">Integrante · Equipo Micpa</span>
+          </div>
+        </div>
+
+        <div class="rounded-3xl border border-goldMuted editorial-card-gradient hover-card-lift p-8 space-y-4 flex flex-col justify-between">
+          <div class="space-y-2">
+            <span class="font-serif italic text-lg text-gold">03</span>
+            <h3 class="font-serif text-xl font-semibold text-charcoal">Axel Zárate</h3>
+          </div>
+          <div class="pt-4 border-t border-gold/30">
+            <span class="text-[10px] uppercase tracking-editorial text-charcoal/65">Integrante · Equipo Micpa</span>
+          </div>
+        </div>
+
+        <div class="rounded-3xl border border-goldMuted editorial-card-gradient hover-card-lift p-8 space-y-4 flex flex-col justify-between">
+          <div class="space-y-2">
+            <span class="font-serif italic text-lg text-gold">04</span>
+            <h3 class="font-serif text-xl font-semibold text-charcoal">Pablo Rivas</h3>
+          </div>
+          <div class="pt-4 border-t border-gold/30">
+            <span class="text-[10px] uppercase tracking-editorial text-charcoal/65">Integrante · Equipo Micpa</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       8. FOOTER EDITORIAL OSCURO (Negro Carbón #1E1E1E & Dorado #C5A059)
+       ===================================================================== -->
+  <footer class="relative z-10 bg-gradient-to-b from-[#1E1E1E] via-[#191816] to-[#121110] text-ivory border-t border-gold/40 py-20 px-6 sm:px-10">
+    <div class="max-w-6xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-12 pb-16 border-b border-gold/25">
+        <div class="md:col-span-5 space-y-4">
+          <div class="flex items-center gap-3">
+            <span class="w-2.5 h-2.5 rounded-full bg-gold"></span>
+            <span class="font-serif text-2xl font-semibold tracking-wider text-ivory">MICPA</span>
+          </div>
+          <p class="text-xs sm:text-sm font-light text-ivory/70 max-w-sm leading-relaxed">
+            Perfumería editorial de autor. Formulación botánica responsable, cristal tallado y empaque plantable.
+          </p>
+        </div>
+
+        <div class="md:col-span-4 space-y-3">
+          <h4 class="text-[10px] uppercase tracking-wideEditorial text-gold">Navegación</h4>
+          <ul class="space-y-2 text-xs font-light text-ivory/75">
+            <li><a href="#esencia" class="hover:text-gold editorial-transition">01 · Materiales 3D</a></li>
+            <li><a href="#notas" class="hover:text-gold editorial-transition">02 · Pirámide Olfativa</a></li>
+            <li><a href="#artesania" class="hover:text-gold editorial-transition">03 · Artesanía & Sostenibilidad</a></li>
+            <li><a href="#ediciones" class="hover:text-gold editorial-transition">04 · Edición Única</a></li>
+            <li><a href="#conocenos" class="hover:text-gold editorial-transition">05 · Conócenos (Equipo)</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-3 space-y-3">
+          <h4 class="text-[10px] uppercase tracking-wideEditorial text-gold">Atención Privada</h4>
+          <p class="text-xs font-light text-ivory/75 leading-relaxed">
+            Consultas de disponibilidad, envíos y ediciones de regalo.
+          </p>
+          <button onclick="openOrderModal('Consulta General — MICPA For Him')" class="inline-block pt-2 text-[11px] uppercase tracking-editorial text-gold border-b border-gold pb-1 hover:text-ivory hover:border-ivory editorial-transition cursor-pointer">
+            Contactar Atelier →
+          </button>
+        </div>
+      </div>
+
+      <!-- Créditos del Proyecto Interdisciplinario -->
+      <div class="py-10 border-b border-gold/25 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-6 space-y-4">
+          <div class="inline-flex items-center gap-3 rounded-2xl bg-ivory px-4 py-2.5 border border-gold/40">
+            <svg viewBox="0 0 120 120" class="w-7 h-7 shrink-0" fill="none" aria-hidden="true">
+              <polygon points="60,8 34,34 60,60" fill="#DE4C8A" />
+              <polygon points="60,8 86,34 60,60" fill="#E6739F" />
+              <polygon points="34,34 8,60 34,60" fill="#F2B705" />
+              <polygon points="8,60 34,86 34,60" fill="#F27405" />
+              <polygon points="34,34 60,60 34,60" fill="#590E2A" />
+              <polygon points="86,34 60,60 86,60" fill="#A61C41" />
+              <polygon points="34,60 60,60 60,86 34,86" fill="#7D1538" />
+              <polygon points="60,60 86,60 86,86 60,86" fill="#B52B53" />
+              <polygon points="86,34 112,60 86,60" fill="#E8998D" />
+              <polygon points="86,60 112,60 86,86" fill="#B87A7C" />
+              <polygon points="34,86 60,86 60,112" fill="#F25C19" />
+              <polygon points="60,86 86,86 60,112" fill="#E61C38" />
+            </svg>
+            <span class="font-sans font-bold tracking-[0.14em] text-sm text-[#7D1538]">LΛ MODERNΛ</span>
+          </div>
+
+          <span class="block text-[10px] uppercase tracking-wideEditorial text-gold">
+            Proyecto Interdisciplinario · Crédito Académico
+          </span>
+          <p class="font-serif text-lg sm:text-xl text-ivory leading-snug">
+            Diseño Visual para una Tienda Electrónica Sostenible: Identidad de Marca y Producto Micpa
+          </p>
+        </div>
+
+        <div class="lg:col-span-6 space-y-3">
+          <span class="block text-[10px] uppercase tracking-wideEditorial text-gold">
+            Integrantes del Equipo
+          </span>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs font-light text-ivory/85">
+            <div class="border-l border-gold/50 pl-3 py-0.5">Carlos Peñafiel</div>
+            <div class="border-l border-gold/50 pl-3 py-0.5">Miguel Franco</div>
+            <div class="border-l border-gold/50 pl-3 py-0.5">Axel Zárate</div>
+            <div class="border-l border-gold/50 pl-3 py-0.5">Pablo Rivas</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[10px] uppercase tracking-editorial text-ivory/50">
+        <span>© 2026 MICPA · Proyecto Interdisciplinario · La Moderna.</span>
+        <span>Minimalismo Editorial Dorado</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       MODAL DE RESERVA / SOLICITUD DIRECTA
+       ===================================================================== -->
+  <div id="order-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-charcoal/60 backdrop-blur-md p-4">
+    <div class="rounded-3xl bg-gradient-to-br from-ivoryLight to-ivoryWarm border border-gold max-w-md w-full p-8 sm:p-10 relative space-y-6 shadow-2xl">
+      <button onclick="closeOrderModal()" aria-label="Cerrar ventana" class="absolute top-6 right-6 p-1.5 rounded-full text-charcoal/60 hover:text-charcoal hover:bg-gold/15 editorial-transition cursor-pointer">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+
+      <div class="space-y-2">
+        <span class="text-[10px] uppercase tracking-wideEditorial text-gold">Solicitud de Edición</span>
+        <h3 class="font-serif text-2xl font-semibold text-charcoal">Reservar Fragancia</h3>
+        <p id="modal-product-name" class="text-xs uppercase tracking-editorial text-charcoal/70 pt-1">
+          MICPA For Him — Eau de Parfum 100 ml
+        </p>
+      </div>
+
+      <form id="order-form" onsubmit="handleOrderSubmit(event)" class="space-y-4">
+        <div>
+          <label class="block text-[10px] uppercase tracking-editorial text-charcoal/70 mb-1.5">Tu Nombre</label>
+          <input type="text" id="client-name" required placeholder="Ej. Camila Mendoza" class="w-full rounded-xl bg-ivoryLight border border-gold/45 px-4 py-3 text-sm text-charcoal focus:outline-none focus:border-charcoal" />
+        </div>
+
+        <div>
+          <label class="block text-[10px] uppercase tracking-editorial text-charcoal/70 mb-1.5">Ciudad / Dirección de Entrega</label>
+          <input type="text" id="client-city" required placeholder="Ej. Samborondón / Guayaquil" class="w-full rounded-xl bg-ivoryLight border border-gold/45 px-4 py-3 text-sm text-charcoal focus:outline-none focus:border-charcoal" />
+        </div>
+
+        <div>
+          <label class="block text-[10px] uppercase tracking-editorial text-charcoal/70 mb-1.5">Nota o Dedicatoria (Opcional)</label>
+          <textarea id="client-note" rows="2" placeholder="Ej. Incluir tarjeta de regalo escrita a mano" class="w-full rounded-xl bg-ivoryLight border border-gold/45 px-4 py-3 text-sm text-charcoal focus:outline-none focus:border-charcoal"></textarea>
+        </div>
+
+        <button type="submit" class="btn-editorial-filled w-full py-4 text-[11px] uppercase tracking-editorial font-medium cursor-pointer">
+          Generar Solicitud por WhatsApp
+        </button>
+      </form>
+
+      <div id="order-confirmation" class="hidden border-t border-gold/40 pt-4 text-xs font-light text-charcoal/80 space-y-3">
+        <p class="font-medium text-charcoal">Solicitud preparada correctamente.</p>
+        <p id="order-summary-text" class="rounded-xl bg-ivoryLight p-3 border border-gold/30 text-[11px] leading-relaxed"></p>
+        <button onclick="copyOrderText()" class="btn-editorial w-full py-2.5 text-[10px] uppercase tracking-editorial cursor-pointer">
+          Copiar mensaje para enviar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       LÓGICA INTERACTIVA (Visor 3D PBR, Pirámide Olfativa y Video Edit)
+       ===================================================================== -->
+  <script>
+    const WHATSAPP_NUMBER = '593900000000';
+
+    // 1. Menú Móvil
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (mobileMenuBtn && mobileMenu) {
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+
+      mobileMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      });
+    }
+
+    // 2. Visor 3D Interactivo Fotorrealista de Partes y Materiales (Three.js PBR)
+    (function initBottle3DViewer() {
+      const container = document.getElementById('bottle-3d-container');
+      if (!container || typeof THREE === 'undefined') return;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(34, container.clientWidth / container.clientHeight, 0.1, 100);
+      camera.position.set(0, 0.35, 7.8);
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+      renderer.setSize(container.clientWidth, container.clientHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.15;
+      renderer.outputEncoding = THREE.sRGBEncoding;
+      container.appendChild(renderer.domElement);
+
+      // Generar entorno de estudio HDR procedural para reflejos realistas en cristal y metal dorado
+      const pmremGenerator = new THREE.PMREMGenerator(renderer);
+      const envScene = new THREE.Scene();
+      envScene.background = new THREE.Color(0xf5f1e8);
+      const softbox1 = new THREE.Mesh(
+        new THREE.PlaneGeometry(12, 12),
+        new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide })
+      );
+      softbox1.position.set(6, 7, 6);
+      softbox1.lookAt(0, 0, 0);
+      envScene.add(softbox1);
+
+      const softbox2 = new THREE.Mesh(
+        new THREE.PlaneGeometry(10, 10),
+        new THREE.MeshBasicMaterial({ color: 0xf7e3ba, side: THREE.DoubleSide })
+      );
+      softbox2.position.set(-7, 2, -5);
+      softbox2.lookAt(0, 0, 0);
+      envScene.add(softbox2);
+
+      const envRT = pmremGenerator.fromScene(envScene, 0.04);
+      scene.environment = envRT.texture;
+
+      // Iluminación direccional cálida de estudio
+      const ambientLight = new THREE.AmbientLight(0xfff9ee, 0.65);
+      scene.add(ambientLight);
+
+      const keyLight = new THREE.DirectionalLight(0xfff4de, 1.35);
+      keyLight.position.set(4.5, 6.5, 5.5);
+      scene.add(keyLight);
+
+      const fillLight = new THREE.DirectionalLight(0xc5a059, 0.7);
+      fillLight.position.set(-5.5, 1.5, 3.5);
+      scene.add(fillLight);
+
+      const backRim = new THREE.DirectionalLight(0xffffff, 0.9);
+      backRim.position.set(0, 4, -6);
+      scene.add(backRim);
+
+      const bottleGroup = new THREE.Group();
+      scene.add(bottleGroup);
+
+      // Textura procedural de veta orgánica de Madera de Nogal + BumpMap
+      const woodCanvas = document.createElement('canvas');
+      woodCanvas.width = 512;
+      woodCanvas.height = 512;
+      const wctx = woodCanvas.getContext('2d');
+      wctx.fillStyle = '#5e3820';
+      wctx.fillRect(0, 0, 512, 512);
+      for (let x = 0; x < 512; x++) {
+        const wave = Math.sin(x * 0.05) * 14 + Math.cos(x * 0.13) * 6;
+        const shade = 68 + Math.floor(Math.sin(x * 0.19 + wave * 0.08) * 22);
+        wctx.fillStyle = `rgb(${shade + 28}, ${Math.floor(shade * 0.65)}, ${Math.floor(shade * 0.38)})`;
+        wctx.fillRect(x, 0, 1.5, 512);
+      }
+      for (let i = 0; i < 420; i++) {
+        wctx.fillStyle = i % 2 === 0 ? 'rgba(30, 16, 8, 0.28)' : 'rgba(138, 92, 58, 0.2)';
+        wctx.fillRect(Math.random() * 512, Math.random() * 512, 1.2, 18 + Math.random() * 45);
+      }
+      const woodTexture = new THREE.CanvasTexture(woodCanvas);
+      woodTexture.wrapS = THREE.RepeatWrapping;
+      woodTexture.wrapT = THREE.RepeatWrapping;
+
+      // Textura procedural de alta resolución para la etiqueta frontal "MICPA FOR HIM" con isotipo real
+      const labelCanvas = document.createElement('canvas');
+      labelCanvas.width = 1024;
+      labelCanvas.height = 1024;
+      const lctx = labelCanvas.getContext('2d');
+      lctx.fillStyle = '#181818';
+      lctx.fillRect(0, 0, 1024, 1024);
+
+      // Textura sutil de papel mate en la etiqueta
+      for (let i = 0; i < 6000; i++) {
+        lctx.fillStyle = i % 2 === 0 ? 'rgba(255,255,255,0.025)' : 'rgba(0,0,0,0.08)';
+        lctx.fillRect(Math.random() * 1024, Math.random() * 1024, 2, 2);
+      }
+
+      // Marco doble Dorado Arena
+      lctx.strokeStyle = '#C5A059';
+      lctx.lineWidth = 14;
+      lctx.strokeRect(46, 46, 932, 932);
+      lctx.lineWidth = 3;
+      lctx.strokeRect(68, 68, 888, 888);
+
+      // Isotipo botánico MICPA (gota y pétalos en oro arena)
+      lctx.save();
+      lctx.translate(512, 235);
+      lctx.strokeStyle = '#C5A059';
+      lctx.lineWidth = 10;
+      lctx.lineCap = 'round';
+      lctx.lineJoin = 'round';
+      // Gota superior
+      lctx.beginPath();
+      lctx.moveTo(0, -68);
+      lctx.bezierCurveTo(-26, -32, -26, -6, 0, 12);
+      lctx.bezierCurveTo(26, -6, 26, -32, 0, -68);
+      lctx.stroke();
+      // Pétalos laterales envolventes
+      lctx.beginPath();
+      lctx.moveTo(-64, 42);
+      lctx.bezierCurveTo(-64, -18, -22, -24, 0, 34);
+      lctx.bezierCurveTo(22, -24, 64, -18, 64, 42);
+      lctx.stroke();
+      lctx.beginPath();
+      lctx.moveTo(-64, 42);
+      lctx.quadraticCurveTo(0, 68, 64, 42);
+      lctx.stroke();
+      lctx.restore();
+
+      // Tipografía editorial MICPA FOR HIM
+      lctx.fillStyle = '#F7F5F0';
+      lctx.textAlign = 'center';
+      lctx.font = '600 132px "Playfair Display", Georgia, serif';
+      lctx.fillText('MICPA', 512, 480);
+
+      lctx.strokeStyle = '#C5A059';
+      lctx.lineWidth = 4;
+      lctx.beginPath();
+      lctx.moveTo(350, 535);
+      lctx.lineTo(674, 535);
+      lctx.stroke();
+
+      lctx.fillStyle = '#C5A059';
+      lctx.font = '500 74px "Montserrat", sans-serif';
+      lctx.fillText('FOR HIM', 512, 645);
+
+      lctx.fillStyle = 'rgba(247, 245, 240, 0.8)';
+      lctx.font = '400 38px "Montserrat", sans-serif';
+      lctx.fillText('E A U   D E   P A R F U M', 512, 755);
+
+      const labelTexture = new THREE.CanvasTexture(labelCanvas);
+      labelTexture.anisotropy = 8;
+
+      // 1. Tapón octogonal biselado de Madera Noble Nogal
+      const capGroup = new THREE.Group();
+      const woodMat = new THREE.MeshStandardMaterial({
+        map: woodTexture,
+        bumpMap: woodTexture,
+        bumpScale: 0.018,
+        roughness: 0.48,
+        metalness: 0.06
+      });
+      const mainCapMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.68, 0.63, 0.78, 8), woodMat);
+      const topBevelMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.56, 0.68, 0.1, 8), woodMat);
+      topBevelMesh.position.y = 0.44;
+      capGroup.add(mainCapMesh, topBevelMesh);
+      bottleGroup.add(capGroup);
+
+      // 2. Cuello metálico y válvula atomizadora Oro Arena (#C5A059)
+      const collarGroup = new THREE.Group();
+      const goldMat = new THREE.MeshStandardMaterial({
+        color: 0xd4af63,
+        roughness: 0.2,
+        metalness: 0.92
+      });
+      const baseCollar = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.37, 0.24, 36), goldMat);
+      const upperNeck = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.26, 0.18, 36), goldMat);
+      upperNeck.position.y = 0.18;
+      const nozzle = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.045, 0.045, 0.06, 16),
+        new THREE.MeshStandardMaterial({ color: 0x1e1e1e, roughness: 0.4 })
+      );
+      nozzle.rotation.x = Math.PI / 2;
+      nozzle.position.set(0, 0.2, 0.24);
+      collarGroup.add(baseCollar, upperNeck, nozzle);
+      bottleGroup.add(collarGroup);
+
+      // 3. Cuerpo exterior de Cristal Tallado Biselado + Fondo Grueso de Vidrio Macizo
+      const glassGroup = new THREE.Group();
+      const glassMat = new THREE.MeshPhysicalMaterial({
+        color: 0xfffdf9,
+        transparent: true,
+        opacity: 0.36,
+        roughness: 0.05,
+        metalness: 0.02,
+        ior: 1.54,
+        reflectivity: 1.0,
+        clearcoat: 1.0,
+        clearcoatRoughness: 0.05
+      });
+
+      // Prisma octogonal alargado (esquinas biseladas reales como en el video)
+      const bottleShape = new THREE.Shape();
+      const bw = 0.88;
+      const bd = 0.56;
+      const bev = 0.14;
+      bottleShape.moveTo(-bw + bev, -bd);
+      bottleShape.lineTo(bw - bev, -bd);
+      bottleShape.lineTo(bw, -bd + bev);
+      bottleShape.lineTo(bw, bd - bev);
+      bottleShape.lineTo(bw - bev, bd);
+      bottleShape.lineTo(-bw + bev, bd);
+      bottleShape.lineTo(-bw, bd - bev);
+      bottleShape.lineTo(-bw, -bd + bev);
+      bottleShape.closePath();
+
+      const extrudeSettings = {
+        depth: 2.15,
+        bevelEnabled: true,
+        bevelSegments: 3,
+        steps: 1,
+        bevelSize: 0.04,
+        bevelThickness: 0.04
+      };
+      const glassGeo = new THREE.ExtrudeGeometry(bottleShape, extrudeSettings);
+      glassGeo.center();
+      glassGeo.rotateX(Math.PI / 2);
+
+      const glassBody = new THREE.Mesh(glassGeo, glassMat);
+      const glassEdges = new THREE.LineSegments(
+        new THREE.EdgesGeometry(glassGeo, 22),
+        new THREE.LineBasicMaterial({ color: 0xc5a059, transparent: true, opacity: 0.42 })
+      );
+      glassBody.add(glassEdges);
+
+      // Base pesada de cristal macizo inferior (efecto peso de lujo)
+      const heavyBase = new THREE.Mesh(
+        new THREE.BoxGeometry(1.62, 0.24, 1.02),
+        new THREE.MeshPhysicalMaterial({
+          color: 0xf7efe0,
+          transparent: true,
+          opacity: 0.52,
+          roughness: 0.06,
+          reflectivity: 1.0
+        })
+      );
+      heavyBase.position.y = -0.96;
+
+      glassGroup.add(glassBody, heavyBase);
+      bottleGroup.add(glassGroup);
+
+      // 4. Núcleo interior de Esencia Ámbar + Tubo inmersor dorado
+      const liquidGroup = new THREE.Group();
+      const liquidMat = new THREE.MeshPhysicalMaterial({
+        color: 0xd18328,
+        emissive: 0x4d2606,
+        emissiveIntensity: 0.28,
+        roughness: 0.12,
+        metalness: 0.05,
+        transparent: true,
+        opacity: 0.88,
+        clearcoat: 0.8
+      });
+      const liquidCore = new THREE.Mesh(new THREE.BoxGeometry(1.48, 1.66, 0.88), liquidMat);
+      const dipTube = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.018, 0.018, 1.85, 12),
+        new THREE.MeshStandardMaterial({ color: 0xdfb970, transparent: true, opacity: 0.65, metalness: 0.6 })
+      );
+      dipTube.position.y = 0.15;
+      liquidGroup.add(liquidCore, dipTube);
+      bottleGroup.add(liquidGroup);
+
+      // 5. Placa frontal Etiqueta Carbón & Oro con bisel metálico
+      const labelGroup = new THREE.Group();
+      const labelPlate = new THREE.Mesh(
+        new THREE.BoxGeometry(1.06, 1.12, 0.03),
+        new THREE.MeshStandardMaterial({
+          map: labelTexture,
+          roughness: 0.42,
+          metalness: 0.22
+        })
+      );
+      const goldTrimBack = new THREE.Mesh(
+        new THREE.BoxGeometry(1.08, 1.14, 0.018),
+        goldMat
+      );
+      goldTrimBack.position.z = -0.008;
+      labelGroup.add(labelPlate, goldTrimBack);
+      bottleGroup.add(labelGroup);
+
+      // Sombra de contacto realista sobre la superficie marfil
+      const shadowCanvas = document.createElement('canvas');
+      shadowCanvas.width = 256;
+      shadowCanvas.height = 256;
+      const sctx = shadowCanvas.getContext('2d');
+      const sgrad = sctx.createRadialGradient(128, 128, 12, 128, 128, 120);
+      sgrad.addColorStop(0, 'rgba(30, 30, 30, 0.26)');
+      sgrad.addColorStop(0.55, 'rgba(30, 30, 30, 0.09)');
+      sgrad.addColorStop(1, 'rgba(30, 30, 30, 0)');
+      sctx.fillStyle = sgrad;
+      sctx.fillRect(0, 0, 256, 256);
+
+      const baseShadow = new THREE.Mesh(
+        new THREE.PlaneGeometry(3.2, 2.4),
+        new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(shadowCanvas), transparent: true, depthWrite: false })
+      );
+      baseShadow.rotation.x = -Math.PI / 2;
+      baseShadow.position.y = -1.62;
+      scene.add(baseShadow);
+
+      let isExploded = false;
+      const targets = {
+        wood: { assembled: [0, 1.38, 0], exploded: [0, 2.2, 0] },
+        gold: { assembled: [0, 0.85, 0], exploded: [0, 1.32, 0] },
+        glass: { assembled: [0, -0.35, 0], exploded: [0, -0.35, 0] },
+        liquid: { assembled: [0, -0.32, 0], exploded: [0, -0.32, -0.62] },
+        label: { assembled: [0, -0.3, 0.61], exploded: [0, -0.3, 1.32] }
+      };
+
+      capGroup.position.set(...targets.wood.assembled);
+      collarGroup.position.set(...targets.gold.assembled);
+      glassGroup.position.set(...targets.glass.assembled);
+      liquidGroup.position.set(...targets.liquid.assembled);
+      labelGroup.position.set(...targets.label.assembled);
+
+      let isDragging = false;
+      let prevX = 0;
+      let prevY = 0;
+      let targetRotY = 0.34;
+      let targetRotX = 0.09;
+
+      container.addEventListener('pointerdown', (e) => {
+        isDragging = true;
+        prevX = e.clientX;
+        prevY = e.clientY;
+      });
+
+      window.addEventListener('pointermove', (e) => {
+        if (!isDragging) return;
+        const dx = e.clientX - prevX;
+        const dy = e.clientY - prevY;
+        prevX = e.clientX;
+        prevY = e.clientY;
+        targetRotY += dx * 0.01;
+        targetRotX = Math.max(-0.45, Math.min(0.45, targetRotX + dy * 0.008));
+      });
+
+      window.addEventListener('pointerup', () => {
+        isDragging = false;
+      });
+
+      const materialDetails = {
+        wood: {
+          badge: '01 / 04 · TAPÓN DE MADERA NOBLE NOGAL',
+          desc: 'Madera de nogal torneada en formato octogonal biselado de 8 caras, tratada con aceites naturales sin barnices sintéticos.'
+        },
+        gold: {
+          badge: '02 / 04 · CUELLO ATOMIZADOR ORO ARENA (#C5A059)',
+          desc: 'Anillo metálico satinado en tono dorado arena con válvula de micro-atomización continua de alta precisión.'
+        },
+        glass: {
+          badge: '03 / 04 · CRISTAL TALLADO & ESENCIA ÁMBAR (22%)',
+          desc: 'Vidrio mineral de paredes gruesas y base maciza biselada que protege la maceración de 60 días de canela, dátiles y vainilla.'
+        },
+        label: {
+          badge: '04 / 04 · SELLO FRONTAL NEGRO CARBÓN & ORO',
+          desc: 'Placa texturizada en negro carbón mate (#1E1E1E) con doble marco e isotipo botánico estampados en oro arena.'
+        }
+      };
+
+      window.setBottle3DMode = function (mode) {
+        isExploded = mode === 'exploded';
+        document.querySelectorAll('.mode-3d-btn').forEach(btn => {
+          btn.classList.remove('bg-charcoal', 'text-ivory', 'font-medium');
+          btn.classList.add('bg-transparent', 'text-charcoal');
+        });
+        const activeBtn = document.getElementById(`btn-3d-${mode}`);
+        if (activeBtn) {
+          activeBtn.classList.remove('bg-transparent', 'text-charcoal');
+          activeBtn.classList.add('bg-charcoal', 'text-ivory', 'font-medium');
+        }
+
+        const badge = document.getElementById('material-3d-badge');
+        const desc = document.getElementById('material-3d-desc');
+        if (isExploded) {
+          badge.textContent = 'DESPIECE DE MATERIALES · 4 CAPAS FÍSICAS';
+          desc.textContent = 'Vista explosionada: observa la separación estructural entre el tapón de nogal, cuello dorado, cristal biselado, esencia ámbar y etiqueta frontal.';
+          targetRotY = 0.54;
+        } else {
+          badge.textContent = 'VISTA COMPLETA · CRISTAL, MADERA NOBLE & ORO ARENA';
+          desc.textContent = 'Modelado interactivo de MICPA For Him: selecciona "Despiece Materiales" o cada componente para inspeccionar su acabado físico.';
+          targetRotY = 0.28;
+        }
+      };
+
+      window.focusBottleMaterial = function (partKey) {
+        setBottle3DMode('exploded');
+        const info = materialDetails[partKey];
+        if (!info) return;
+        document.getElementById('material-3d-badge').textContent = info.badge;
+        document.getElementById('material-3d-desc').textContent = info.desc;
+        if (partKey === 'label') targetRotY = 0.06;
+        else if (partKey === 'glass') targetRotY = 0.68;
+        else targetRotY = 0.44;
+      };
+
+      window.addEventListener('resize', () => {
+        if (!container.clientWidth || !container.clientHeight) return;
+        camera.aspect = container.clientWidth / container.clientHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(container.clientWidth, container.clientHeight);
+      });
+
+      function animate3D() {
+        requestAnimationFrame(animate3D);
+
+        if (!isDragging) {
+          targetRotY += 0.003;
+        }
+
+        bottleGroup.rotation.y += (targetRotY - bottleGroup.rotation.y) * 0.08;
+        bottleGroup.rotation.x += (targetRotX - bottleGroup.rotation.x) * 0.08;
+
+        const modeKey = isExploded ? 'exploded' : 'assembled';
+        capGroup.position.lerp(new THREE.Vector3(...targets.wood[modeKey]), 0.1);
+        collarGroup.position.lerp(new THREE.Vector3(...targets.gold[modeKey]), 0.1);
+        glassGroup.position.lerp(new THREE.Vector3(...targets.glass[modeKey]), 0.1);
+        liquidGroup.position.lerp(new THREE.Vector3(...targets.liquid[modeKey]), 0.1);
+        labelGroup.position.lerp(new THREE.Vector3(...targets.label[modeKey]), 0.1);
+
+        renderer.render(scene, camera);
+      }
+
+      animate3D();
+    })();
+
+    // 3. Interactividad de la Pirámide Olfativa (Lenguaje claro y sensorial)
+    const noteStages = {
+      salida: {
+        tag: 'Primera impresión · Primeros 15 minutos',
+        title: 'Canela natural con un toque cítrico fresco',
+        desc: 'Es lo primero que sientes al rociarlo: una canela suave y especiada que transmite calidez al instante, equilibrada con un toque ligero que lo hace muy agradable y fácil de llevar.',
+        intensity: 'Cálida · Acogedora'
+      },
+      corazon: {
+        tag: 'A la hora · El cuerpo del perfume',
+        title: 'Dátiles dulces y crema de almendra tostada',
+        desc: 'Cuando el perfume se asienta en tu piel, aparece el dulzor natural del dátil junto a un aroma cremoso y envolvente que resulta elegante sin ser pesado.',
+        intensity: 'Dulce · Suave'
+      },
+      fondo: {
+        tag: 'Todo el día · Lo que perdura en la piel',
+        title: 'Vainilla suave y ámbar cálido',
+        desc: 'Es el aroma que te acompaña durante horas: una vainilla profunda y limpia que deja una huella masculina, serena y muy duradera.',
+        intensity: 'Duradera · Envolvente'
+      }
+    };
+
+    function selectNoteStage(stageKey) {
+      const info = noteStages[stageKey];
+      if (!info) return;
+
+      document.querySelectorAll('.note-card').forEach(card => {
+        card.classList.remove('bg-ivoryLight');
+        card.classList.add('bg-transparent');
+      });
+      const activeCard = document.getElementById(`note-card-${stageKey}`);
+      activeCard.classList.remove('bg-transparent');
+      activeCard.classList.add('bg-ivoryLight');
+
+      document.getElementById('note-detail-tag').textContent = info.tag;
+      document.getElementById('note-detail-title').textContent = info.title;
+      document.getElementById('note-detail-desc').textContent = info.desc;
+      document.getElementById('note-detail-intensity').textContent = info.intensity;
+    }
+
+    // 4. Modal de Solicitud / Reserva Editorial
+    let selectedEdition = 'MICPA For Him — Eau de Parfum 100 ml';
+
+    function openOrderModal(editionName) {
+      selectedEdition = editionName;
+      document.getElementById('modal-product-name').textContent = editionName;
+      document.getElementById('order-confirmation').classList.add('hidden');
+      const modal = document.getElementById('order-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeOrderModal() {
+      const modal = document.getElementById('order-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function handleOrderSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('client-name').value.trim();
+      const city = document.getElementById('client-city').value.trim();
+      const note = document.getElementById('client-note').value.trim();
+
+      const message = `Hola MICPA, me gustaría solicitar:\n• Edición: ${selectedEdition}\n• Nombre: ${name}\n• Ciudad: ${city}${note ? `\n• Nota: ${note}` : ''}`;
+
+      document.getElementById('order-summary-text').textContent = message;
+      document.getElementById('order-confirmation').classList.remove('hidden');
+
+      const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(waUrl, '_blank', 'noopener');
+    }
+
+    function copyOrderText() {
+      const text = document.getElementById('order-summary-text').textContent;
+      const tempInput = document.createElement('textarea');
+      tempInput.value = text;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+    }
+
+    // 5. Animaciones suaves al hacer scroll (Intersection Observer)
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // 6. Editorial Motion Reel & Reproductor MP4 Nativo
+    (function initEditorialFilmEdit() {
+      const videoEl = document.getElementById('hero-video-mp4');
+      const canvas = document.getElementById('editorial-film-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const progressBar = document.getElementById('film-progress-bar');
+      const sceneCounter = document.getElementById('film-scene-counter');
+      const toggleLabel = document.getElementById('film-toggle-label');
+      const toggleIcon = document.getElementById('film-toggle-icon');
+      const liveDot = document.getElementById('film-live-dot');
+      const sceneButtons = document.querySelectorAll('.film-scene-btn');
+
+      let useNativeVideo = false;
+      let isPlaying = true;
+      const SCENE_DURATION = 3400;
+      const TOTAL_SCENES = 5;
+      const TOTAL_DURATION = SCENE_DURATION * TOTAL_SCENES;
+      let elapsedTime = 0;
+      let lastFrameTime = performance.now();
+
+      const sceneTitles = [
+        '01 / 05 — PIEDRA MARFIL & INGREDIENTES',
+        '02 / 05 — ESCALA EN MANO & ETIQUETA',
+        '03 / 05 — ESTELA DE ATOMIZACIÓN',
+        '04 / 05 — FRESCURA MINERAL & AGUA',
+        '05 / 05 — MICPA FOR HIM · EAU DE PARFUM'
+      ];
+
+      const motes = Array.from({ length: 26 }, (_, i) => ({
+        x: (i * 0.37) % 1,
+        y: (i * 0.61) % 1,
+        r: 0.9 + (i % 3) * 0.7,
+        speedY: 0.008 + (i % 5) * 0.003,
+        drift: (i % 2 === 0 ? 1 : -1) * 0.006,
+        alpha: 0.22 + (i % 4) * 0.1
+      }));
+
+      function activateNativeVideo(srcUrl) {
+        useNativeVideo = true;
+        canvas.style.display = 'none';
+        videoEl.classList.remove('hidden');
+        if (srcUrl) {
+          videoEl.src = srcUrl;
+          videoEl.load();
+        }
+        videoEl.play().catch(() => {});
+      }
+
+      videoEl.addEventListener('timeupdate', () => {
+        if (!useNativeVideo || !videoEl.duration) return;
+        const pct = (videoEl.currentTime / videoEl.duration) * 100;
+        progressBar.style.width = `${pct.toFixed(2)}%`;
+        const idx = Math.min(TOTAL_SCENES - 1, Math.floor((videoEl.currentTime / videoEl.duration) * TOTAL_SCENES));
+        if (sceneCounter.dataset.activeScene !== String(idx)) {
+          sceneCounter.dataset.activeScene = String(idx);
+          sceneCounter.textContent = sceneTitles[idx];
+          sceneButtons.forEach(btn => {
+            const isCurrent = Number(btn.dataset.scene) === idx;
+            btn.classList.toggle('bg-charcoal', isCurrent);
+            btn.classList.toggle('text-ivory', isCurrent);
+          });
+        }
+      });
+
+      fetch('images/intro-edit.mp4', { method: 'HEAD' })
+        .then(res => {
+          if (res.ok) {
+            activateNativeVideo(null);
+          }
+        })
+        .catch(() => {});
+
+      function resizeCanvas() {
+        if (!canvas || useNativeVideo) return;
+        const rect = canvas.parentElement.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = rect.width * dpr;
+        canvas.height = rect.height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      function drawEditorialBottle(cx, cy, scale, lightSweep, opacity) {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.scale(scale, scale);
+        ctx.globalAlpha = opacity;
+
+        const shadowGrad = ctx.createRadialGradient(lightSweep * 24, 148, 8, lightSweep * 24, 148, 115);
+        shadowGrad.addColorStop(0, 'rgba(30, 30, 30, 0.14)');
+        shadowGrad.addColorStop(1, 'rgba(30, 30, 30, 0)');
+        ctx.fillStyle = shadowGrad;
+        ctx.beginPath();
+        ctx.ellipse(lightSweep * 24, 148, 110, 14, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        const woodGrad = ctx.createLinearGradient(-42, -144, 42, -86);
+        woodGrad.addColorStop(0, '#5A3824');
+        woodGrad.addColorStop(0.5, '#784E35');
+        woodGrad.addColorStop(1, '#4B2E1D');
+        ctx.fillStyle = woodGrad;
+        ctx.strokeStyle = '#1E1E1E';
+        ctx.lineWidth = 1.2;
+        ctx.fillRect(-40, -144, 80, 58);
+        ctx.strokeRect(-40, -144, 80, 58);
+
+        ctx.strokeStyle = 'rgba(30, 30, 30, 0.45)';
+        ctx.lineWidth = 0.9;
+        ctx.beginPath();
+        ctx.moveTo(-22, -144); ctx.lineTo(-22, -86);
+        ctx.moveTo(22, -144); ctx.lineTo(22, -86);
+        ctx.stroke();
+
+        const collarGrad = ctx.createLinearGradient(-20, -86, 20, -64);
+        collarGrad.addColorStop(0, '#B58E46');
+        collarGrad.addColorStop(0.5 + lightSweep * 0.25, '#E3C788');
+        collarGrad.addColorStop(1, '#C5A059');
+        ctx.fillStyle = collarGrad;
+        ctx.fillRect(-19, -86, 38, 22);
+        ctx.strokeStyle = '#1E1E1E';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(-19, -86, 38, 22);
+
+        ctx.fillStyle = 'rgba(250, 248, 245, 0.65)';
+        ctx.strokeStyle = '#1E1E1E';
+        ctx.lineWidth = 1.5;
+        ctx.fillRect(-82, -64, 164, 204);
+        ctx.strokeRect(-82, -64, 164, 204);
+
+        const liquidGrad = ctx.createLinearGradient(-68, -38, 68, 126);
+        liquidGrad.addColorStop(0, 'rgba(197, 146, 68, 0.35)');
+        liquidGrad.addColorStop(0.5 + lightSweep * 0.2, 'rgba(222, 174, 92, 0.55)');
+        liquidGrad.addColorStop(1, 'rgba(176, 124, 48, 0.42)');
+        ctx.fillStyle = liquidGrad;
+        ctx.fillRect(-68, -38, 136, 164);
+        ctx.strokeStyle = 'rgba(197, 160, 89, 0.75)';
+        ctx.lineWidth = 0.9;
+        ctx.strokeRect(-68, -38, 136, 164);
+
+        ctx.fillStyle = '#1E1E1E';
+        ctx.fillRect(-52, -12, 104, 106);
+        ctx.strokeStyle = '#C5A059';
+        ctx.lineWidth = 1.3;
+        ctx.strokeRect(-48, -8, 96, 98);
+
+        ctx.strokeStyle = '#C5A059';
+        ctx.lineWidth = 1.1;
+        ctx.beginPath();
+        ctx.arc(0, 12, 7, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.fillStyle = '#F7F5F0';
+        ctx.textAlign = 'center';
+        ctx.font = '600 14px "Playfair Display", Georgia, serif';
+        ctx.fillText('MICPA', 0, 38);
+
+        ctx.fillStyle = '#C5A059';
+        ctx.font = '500 9px "Montserrat", sans-serif';
+        ctx.fillText('FOR HIM', 0, 56);
+
+        ctx.fillStyle = 'rgba(247, 245, 240, 0.75)';
+        ctx.font = '400 5.8px "Montserrat", sans-serif';
+        ctx.fillText('EAU DE PARFUM', 0, 72);
+
+        ctx.restore();
+      }
+
+      function renderFrame(now) {
+        if (!useNativeVideo) {
+          const dt = now - lastFrameTime;
+          lastFrameTime = now;
+
+          if (isPlaying) {
+            elapsedTime = (elapsedTime + dt) % TOTAL_DURATION;
+          }
+
+          const currentScene = Math.floor(elapsedTime / SCENE_DURATION);
+          const sceneProgress = (elapsedTime % SCENE_DURATION) / SCENE_DURATION;
+          const totalProgress = (elapsedTime / TOTAL_DURATION) * 100;
+
+          progressBar.style.width = `${totalProgress.toFixed(2)}%`;
+          if (sceneCounter.dataset.activeScene !== String(currentScene)) {
+            sceneCounter.dataset.activeScene = String(currentScene);
+            sceneCounter.textContent = sceneTitles[currentScene];
+            sceneButtons.forEach(btn => {
+              const isCurrent = Number(btn.dataset.scene) === currentScene;
+              btn.classList.toggle('bg-charcoal', isCurrent);
+              btn.classList.toggle('text-ivory', isCurrent);
+            });
+          }
+
+          const w = canvas.clientWidth;
+          const h = canvas.clientHeight;
+
+          const bgGrad = ctx.createLinearGradient(0, 0, w, h);
+          bgGrad.addColorStop(0, '#F7F5F0');
+          bgGrad.addColorStop(1, '#EBE6DA');
+          ctx.fillStyle = bgGrad;
+          ctx.fillRect(0, 0, w, h);
+
+          const sunX = w * (0.25 + sceneProgress * 0.45);
+          const sunGrad = ctx.createRadialGradient(sunX, h * 0.25, 10, sunX, h * 0.25, w * 0.65);
+          sunGrad.addColorStop(0, 'rgba(255, 252, 244, 0.85)');
+          sunGrad.addColorStop(0.55, 'rgba(197, 160, 89, 0.08)');
+          sunGrad.addColorStop(1, 'rgba(247, 245, 240, 0)');
+          ctx.fillStyle = sunGrad;
+          ctx.fillRect(0, 0, w, h);
+
+          const fadeAlpha = sceneProgress < 0.12
+            ? sceneProgress / 0.12
+            : sceneProgress > 0.88
+              ? (1 - sceneProgress) / 0.12
+              : 1;
+
+          const baseScale = Math.min(w, h) / 420;
+
+          if (currentScene < 4) {
+            const zoom = baseScale * (0.95 + (currentScene % 2 === 0 ? sceneProgress * 0.08 : (1 - sceneProgress) * 0.08));
+            drawEditorialBottle(w * 0.5, h * 0.51, zoom, -0.6 + sceneProgress * 1.2, fadeAlpha);
+          } else {
+            ctx.save();
+            ctx.globalAlpha = fadeAlpha;
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#1E1E1E';
+            ctx.font = '600 42px "Playfair Display", Georgia, serif';
+            ctx.fillText('MICPA', w * 0.5, h * 0.48);
+
+            ctx.strokeStyle = '#C5A059';
+            ctx.lineWidth = 1.2;
+            ctx.beginPath();
+            ctx.moveTo(w * 0.5 - 45, h * 0.53);
+            ctx.lineTo(w * 0.5 + 45, h * 0.53);
+            ctx.stroke();
+
+            ctx.fillStyle = '#C5A059';
+            ctx.font = '500 16px "Montserrat", sans-serif';
+            ctx.fillText('F O R   H I M', w * 0.5, h * 0.60);
+
+            ctx.fillStyle = 'rgba(30, 30, 30, 0.7)';
+            ctx.font = '400 10px "Montserrat", sans-serif';
+            ctx.fillText('E A U   D E   P A R F U M', w * 0.5, h * 0.66);
+            ctx.restore();
+          }
+
+          motes.forEach(m => {
+            if (isPlaying) {
+              m.y -= m.speedY * (dt / 1000);
+              m.x += m.drift * (dt / 1000);
+              if (m.y < 0) m.y = 1;
+              if (m.x < 0) m.x = 1;
+              if (m.x > 1) m.x = 0;
+            }
+            ctx.fillStyle = `rgba(197, 160, 89, ${m.alpha})`;
+            ctx.beginPath();
+            ctx.arc(m.x * w, m.y * h, m.r, 0, Math.PI * 2);
+            ctx.fill();
+          });
+        }
+
+        requestAnimationFrame(renderFrame);
+      }
+
+      window.toggleFilmPlayback = function () {
+        isPlaying = !isPlaying;
+        if (useNativeVideo) {
+          if (isPlaying) videoEl.play();
+          else videoEl.pause();
+        }
+        toggleLabel.textContent = isPlaying ? 'Pausar' : 'Reproducir';
+        toggleIcon.textContent = isPlaying ? '❚❚' : '▶';
+        liveDot.classList.toggle('animate-pulse', isPlaying);
+      };
+
+      window.jumpToFilmScene = function (sceneIndex) {
+        if (useNativeVideo && videoEl.duration) {
+          videoEl.currentTime = (videoEl.duration / TOTAL_SCENES) * sceneIndex;
+        } else {
+          elapsedTime = sceneIndex * SCENE_DURATION + 120;
+        }
+      };
+
+      requestAnimationFrame(renderFrame);
+    })();
+
+    // 7. Generador de Degradados Ambientales Aleatorios en el Fondo
+    (function initRandomAmbientGradients() {
+      const layer = document.getElementById('ambient-gradient-layer');
+      if (!layer) return;
+
+      const palettes = [
+        'radial-gradient(circle, rgba(197, 160, 89, 0.22) 0%, rgba(232, 213, 173, 0.08) 55%, transparent 75%)',
+        'radial-gradient(circle, rgba(217, 186, 122, 0.20) 0%, rgba(239, 236, 228, 0.12) 55%, transparent 75%)',
+        'radial-gradient(circle, rgba(197, 160, 89, 0.16) 0%, rgba(226, 214, 190, 0.14) 50%, transparent 75%)',
+        'radial-gradient(circle, rgba(181, 142, 70, 0.18) 0%, rgba(247, 245, 240, 0.06) 60%, transparent 75%)'
+      ];
+
+      const orbs = Array.from({ length: 5 }, (_, idx) => {
+        const orb = document.createElement('div');
+        orb.className = 'ambient-orb';
+        const size = Math.floor(320 + Math.random() * 280);
+        orb.style.width = `${size}px`;
+        orb.style.height = `${size}px`;
+        orb.style.left = `${Math.floor(Math.random() * 85)}%`;
+        orb.style.top = `${Math.floor(Math.random() * 85)}%`;
+        orb.style.background = palettes[idx % palettes.length];
+        layer.appendChild(orb);
+        return orb;
+      });
+
+      function driftOrbsRandomly() {
+        orbs.forEach((orb) => {
+          const offsetX = Math.floor((Math.random() - 0.5) * 38);
+          const offsetY = Math.floor((Math.random() - 0.5) * 38);
+          const scale = (0.88 + Math.random() * 0.36).toFixed(2);
+          orb.style.transform = `translate3d(${offsetX}vw, ${offsetY}vh, 0) scale(${scale})`;
+          orb.style.opacity = (0.48 + Math.random() * 0.34).toFixed(2);
+        });
+      }
+
+      setTimeout(driftOrbsRandomly, 120);
+      setInterval(driftOrbsRandomly, 8500);
+    })();
+  </script>
+</body>
+</html>
